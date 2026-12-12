@@ -24,7 +24,7 @@ Access to clinical information must be explicitly authorized per role and audite
 | Pets | Identity, species, breed, birth date, owner links, allergies, and care notes. |
 | Clinical records | Encounters, history, observations, diagnoses, treatment plans, attachments, and access audit. |
 | Communication | Appointment updates, care instructions, contact requests, notification preferences. |
-| Billing | Estimates, invoices, payment status, refunds, and receipts if the clinic needs online billing. |
+| Billing | Confirmed for this release: admin-created one-time payment requests with hosted card, Apple Pay, and Google Pay checkout, payment status, a downloadable payment confirmation, and WhatsApp notice to the veterinarian. Official tax receipt format and accounting retention require clinic confirmation. |
 | Inventory | Medication and supply tracking if required by clinic workflows. |
 | Administration | Services, opening hours, staff schedules, content, settings, and reports. |
 
@@ -39,4 +39,4 @@ Access to clinical information must be explicitly authorized per role and audite
 
 ## Explicitly unresolved
 
-The clinic's country, number of locations, services, booking policy, supported languages, payments, record-sharing rules, and existing systems are unknown. These determine the first release and should be confirmed before feature work.
+The clinic's country, number of locations, services, booking policy, record-sharing rules, and existing systems are unknown. Online payments are confirmed as specified in `decisions.md`; provider onboarding, VAT, official fiscal receipt, and retention details remain to be confirmed.

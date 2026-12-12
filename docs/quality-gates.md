@@ -8,4 +8,9 @@ Use this definition of done for each delivered page or feature. Apply account, b
 - **Verification:** When an application stack exists, run its build, type check, and lint checks. Add and run meaningful unit tests for rules and edge cases, integration tests for data and permission boundaries, and browser flows for the main user journey and key failure paths. For booking, cover conflicts and timezones. Fix failures or document a specific release decision; a passing build alone does not establish that a feature works.
 - **Review evidence:** State what was checked, where and how it was checked, and the result. Include relevant screen sizes, roles, test commands, and browser flows. List known gaps, their impact, and the owner or next action. Do not mark a page or feature done while a critical interaction, access control, or privacy requirement remains unverified.
 
-This repository currently contains plans only; these gates do not imply that application code, tests, or CI already exist.
+## Payment request gates
+
+- Verify an admin-only request creates a single-use provider link with the stored owner, issue date, description, and exact ILS amount; public requests must not expose another invoice or admin data.
+- The customer page must show those values, require agreement to the clinic-approved payment terms, open hosted checkout, and show a receipt only after an amount-matching provider callback. Never accept a browser redirect as proof of payment.
+- Verify duplicate callbacks are idempotent, the Grow acknowledgement is attempted, the owner receipt remains available, and WhatsApp delivery retries transient failures without blocking payment status.
+- Distinguish the printable confirmation from a provider-issued fiscal invoice. Confirm retention, official-receipt behavior, VAT setup, and approved legal terms with the clinic before production.

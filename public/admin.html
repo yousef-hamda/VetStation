@@ -1,5 +1,289 @@
 <!doctype html>
-<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f5f2"><title>VetStation · Owner workspace</title><link rel="icon" href="/assets/vetstation-logo-square.jpeg"><link rel="stylesheet" href="/admin.css?v=3"><script src="/admin.js?v=3" defer></script></head>
-<body><a class="skip" href="#main">Skip to workspace</a><header class="topbar"><a class="brand" href="/" aria-label="VetStation home"><img src="/assets/vetstation-logo-square.jpeg" alt="" width="44" height="44"><span><strong>VET<span>STATION</span></strong><small id="brand-subtitle"></small></span></a><div class="top-actions"><label for="admin-language" id="language-label"></label><select id="admin-language" aria-label="Language"><option value="he">עברית</option><option value="ar">العربية</option><option value="en">English</option></select><button class="quiet" id="logout" type="button" hidden></button></div></header>
-<main id="main" class="shell"><section class="login-card" id="login-panel" aria-labelledby="login-title"><p class="eyebrow" id="login-eyebrow"></p><h1 id="login-title"></h1><p id="login-description"></p><form id="login-form"><label><span id="username-label"></span><input name="username" autocomplete="username" required></label><label><span id="password-label"></span><input name="password" type="password" autocomplete="current-password" required></label><button class="primary" id="login-button" type="submit"></button></form><p class="feedback" id="login-message" role="status" aria-live="polite"></p></section>
-<section id="inbox-panel" hidden aria-labelledby="workspace-title"><div class="page-heading"><div><p class="eyebrow" id="workspace-eyebrow"></p><h1 id="workspace-title"></h1><p id="workspace-description"></p></div><span class="sync-time" id="sync-time"></span></div><div class="stats" id="stats" aria-label="Request summary"></div><div class="workspace-grid"><section class="requests-panel" aria-labelledby="requests-title"><div class="panel-heading"><div><h2 id="requests-title"></h2><p id="result-count"></p></div><div class="panel-actions"><button class="quiet" id="refresh" type="button"></button><button class="quiet" id="export" type="button"></button></div></div><div class="filters"><label for="search" id="search-label"></label><input id="search" type="search" maxlength="100" autocomplete="off"><label for="status-filter" id="filter-label"></label><select id="status-filter"><option value="all"></option><option value="new"></option><option value="contacted"></option><option value="closed"></option><option value="due"></option></select></div><p class="feedback" id="inbox-message" role="status" aria-live="polite"></p><div class="request-list" id="inquiries"></div><div class="pagination"><button class="quiet" id="previous" type="button"></button><span id="page-label"></span><button class="quiet" id="next" type="button"></button></div></section><aside class="help-panel"><h2 id="help-title"></h2><ol id="help-steps"></ol><p id="retention-note"></p><p id="privacy-note"></p></aside></div></section></main></body></html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#26323a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VetStation">
+<title>VetStation Admin</title>
+<link rel="manifest" href="/admin.webmanifest">
+<link rel="icon" href="/assets/vetstation-logo-square.jpeg">
+<link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+<link rel="stylesheet" href="/admin.css?v=10">
+<script src="/admin.js?v=10" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<div id="boot" class="boot" aria-hidden="true"><img src="/assets/app-icon-192.png" alt="" width="72" height="72"></div>
+
+<!-- Sign in -->
+<main id="login" class="login" hidden>
+  <form id="login-form" class="login-card" novalidate>
+    <img class="login-logo" src="/assets/app-icon-192.png" alt="" width="76" height="76">
+    <h1 data-t="loginTitle"></h1>
+    <p class="login-sub" data-t="loginSub"></p>
+    <label class="field"><span data-t="username"></span><input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="field"><span data-t="password"></span><input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn btn-primary btn-block" id="login-button" type="submit" data-t="signIn"></button>
+    <p class="form-error" id="login-error" role="alert"></p>
+    <select id="login-language" class="lang-select" aria-label="Language"><option value="he">עברית</option><option value="ar">العربية</option><option value="en">English</option></select>
+  </form>
+</main>
+
+<!-- App -->
+<div id="app" class="app" hidden>
+  <header class="appbar">
+    <a class="appbar-brand" href="/" aria-label="VetStation"><img src="/assets/app-icon-192.png" alt="" width="34" height="34"></a>
+    <h1 id="view-title" class="appbar-title"></h1>
+    <span class="sync-dot" id="sync-dot" aria-hidden="true"></span>
+    <button class="icon-btn" id="bell" type="button"><svg class="i"><use href="#i-bell"/></svg><span class="bell-count" id="bell-count" hidden></span></button>
+  </header>
+
+  <main class="views" id="views">
+    <!-- Today -->
+    <section class="view" id="view-today" data-view="today">
+      <div class="today-hero">
+        <p class="today-date" id="today-date"></p>
+        <p class="today-line" id="today-outstanding"></p>
+        <p class="today-sub" id="today-paid"></p>
+      </div>
+      <div class="quick">
+        <button class="quick-btn quick-primary" type="button" data-action="new-case"><svg class="i"><use href="#i-plus"/></svg><span data-t="newCase"></span></button>
+        <button class="quick-btn" type="button" data-goto="cases" data-filter="unpaid"><strong id="q-unpaid">0</strong><span data-t="waitingCases"></span></button>
+        <button class="quick-btn" type="button" data-goto="requests"><strong id="q-requests">0</strong><span data-t="newRequests"></span></button>
+      </div>
+      <h2 class="section-title" data-t="recentActivity"></h2>
+      <div class="list" id="today-recent"></div>
+    </section>
+
+    <!-- Cases -->
+    <section class="view" id="view-cases" data-view="cases" hidden>
+      <div class="toolbar">
+        <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="case-search" type="search" autocomplete="off" maxlength="100"><span class="sr" data-t="searchCases"></span></label>
+      </div>
+      <div class="chips" role="tablist" id="case-chips">
+        <button class="chip" type="button" role="tab" data-filter="active"><span data-t="active"></span><b data-count="active"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="unpaid"><span data-t="unpaid"></span><b data-count="unpaid"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="paid"><span data-t="paid"></span><b data-count="paid"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="closed"><span data-t="closed"></span><b data-count="closed"></b></button>
+      </div>
+      <div class="list" id="case-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Requests from the website -->
+    <section class="view" id="view-requests" data-view="requests" hidden>
+      <div class="toolbar">
+        <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="request-search" type="search" autocomplete="off" maxlength="100"><span class="sr" data-t="searchRequests"></span></label>
+        <button class="icon-btn" id="request-export" type="button"><svg class="i"><use href="#i-download"/></svg></button>
+      </div>
+      <div class="chips" role="tablist" id="request-chips">
+        <button class="chip" type="button" role="tab" data-filter="new"><span data-t="rNew"></span><b data-count="new"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="due"><span data-t="rDue"></span><b data-count="due"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="contacted"><span data-t="rContacted"></span><b data-count="contacted"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="closed"><span data-t="rClosed"></span><b data-count="closed"></b></button>
+        <button class="chip" type="button" role="tab" data-filter="all"><span data-t="all"></span><b data-count="total"></b></button>
+      </div>
+      <div class="list" id="request-list"></div>
+      <button class="btn btn-quiet btn-block" id="request-more" type="button" hidden data-t="loadMore"></button>
+    </section>
+
+    <!-- Payments ledger -->
+    <section class="view" id="view-payments" data-view="payments" hidden>
+      <div class="toolbar">
+        <label class="month"><span class="sr" data-t="month"></span><input id="pay-month" type="month"></label>
+        <button class="icon-btn" id="pay-export" type="button"><svg class="i"><use href="#i-download"/></svg></button>
+      </div>
+      <p class="ledger-totals" id="pay-totals"></p>
+      <div class="chips" role="tablist" id="pay-chips">
+        <button class="chip" type="button" role="tab" data-filter="all"><span data-t="all"></span></button>
+        <button class="chip" type="button" role="tab" data-filter="pending"><span data-t="waiting"></span></button>
+        <button class="chip" type="button" role="tab" data-filter="paid"><span data-t="paid"></span></button>
+        <button class="chip" type="button" role="tab" data-filter="cancelled"><span data-t="cancelled"></span></button>
+      </div>
+      <div class="list" id="pay-list"></div>
+    </section>
+
+    <!-- More / settings -->
+    <section class="view" id="view-more" data-view="more" hidden>
+      <h2 class="section-title" data-t="phoneAlerts"></h2>
+      <div class="group">
+        <div class="group-row"><div><strong data-t="pushTitle"></strong><p id="push-status" class="muted"></p></div><button class="btn btn-quiet" id="push-toggle" type="button"></button></div>
+        <div class="group-row" id="push-test-row" hidden><div><strong data-t="pushTest"></strong><p class="muted" data-t="pushTestHint"></p></div><button class="btn btn-quiet" id="push-test" type="button" data-t="send"></button></div>
+        <div class="group-row" id="install-row"><div><strong data-t="installTitle"></strong><p class="muted" id="install-hint"></p></div><button class="btn btn-quiet" id="install-button" type="button" hidden data-t="install"></button></div>
+      </div>
+      <h2 class="section-title" data-t="connections"></h2>
+      <div class="group" id="setup-list"></div>
+      <h2 class="section-title" data-t="preferences"></h2>
+      <div class="group">
+        <label class="group-row"><strong data-t="language"></strong><select id="language" class="lang-select"><option value="he">עברית</option><option value="ar">العربية</option><option value="en">English</option></select></label>
+        <div class="group-row"><strong data-t="website"></strong><a class="btn btn-quiet" href="/" target="_blank" rel="noopener" data-t="openWebsite"></a></div>
+      </div>
+      <h2 class="section-title" data-t="account"></h2>
+      <div class="group">
+        <div class="group-row"><div><strong data-t="signedIn"></strong><p class="muted" data-t="signedInHint"></p></div><button class="btn btn-quiet" id="logout" type="button" data-t="signOut"></button></div>
+        <div class="group-row"><div><strong data-t="signOutAll"></strong><p class="muted" data-t="signOutAllHint"></p></div><button class="btn btn-danger" id="logout-all" type="button" data-t="signOutAllShort"></button></div>
+      </div>
+    </section>
+  </main>
+
+  <button class="fab" id="fab" type="button"><svg class="i"><use href="#i-plus"/></svg><span class="sr" data-t="newCase"></span></button>
+
+  <nav class="tabbar" aria-label="Sections">
+    <button type="button" data-tab="today"><svg class="i"><use href="#i-home"/></svg><span data-t="tabToday"></span></button>
+    <button type="button" data-tab="cases"><svg class="i"><use href="#i-paw"/></svg><span data-t="tabCases"></span></button>
+    <button type="button" data-tab="requests"><svg class="i"><use href="#i-inbox"/></svg><span data-t="tabRequests"></span><i class="tab-dot" id="requests-dot" hidden></i></button>
+    <button type="button" data-tab="payments"><svg class="i"><use href="#i-wallet"/></svg><span data-t="tabPayments"></span></button>
+    <button type="button" data-tab="more"><svg class="i"><use href="#i-menu"/></svg><span data-t="tabMore"></span></button>
+  </nav>
+</div>
+
+<!-- Sheets -->
+<dialog class="sheet" id="case-form-sheet" aria-labelledby="case-form-title">
+  <form id="case-form" class="sheet-body" novalidate>
+    <div class="sheet-head"><h2 id="case-form-title"></h2><button class="icon-btn" type="button" data-close><svg class="i"><use href="#i-x"/></svg><span class="sr" data-t="close"></span></button></div>
+    <label class="field"><span data-t="fullName"></span><input name="customerName" maxlength="120" autocomplete="off" required><small class="field-hint" data-t="fullNameHint"></small></label>
+    <label class="field"><span data-t="mobile"></span><input name="customerPhone" type="tel" inputmode="tel" autocomplete="off" placeholder="050-123-4567" required></label>
+    <div class="row-2">
+      <label class="field"><span data-t="petName"></span><input name="petName" maxlength="100" autocomplete="off"></label>
+      <label class="field"><span data-t="area"></span><input name="area" maxlength="120" autocomplete="off"></label>
+    </div>
+    <fieldset class="field segmented"><legend data-t="petType"></legend>
+      <label><input type="radio" name="petType" value="dog" checked><span data-t="dog"></span></label>
+      <label><input type="radio" name="petType" value="cat"><span data-t="cat"></span></label>
+      <label><input type="radio" name="petType" value="other"><span data-t="other"></span></label>
+    </fieldset>
+    <label class="field"><span data-t="notes"></span><textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+    <fieldset class="field segmented"><legend data-t="customerLanguage"></legend>
+      <label><input type="radio" name="language" value="he" checked><span>עברית</span></label>
+      <label><input type="radio" name="language" value="ar"><span>العربية</span></label>
+      <label><input type="radio" name="language" value="en"><span>English</span></label>
+    </fieldset>
+    <label class="check" id="pay-after-wrap"><input type="checkbox" name="payAfter" checked><span data-t="payAfter"></span></label>
+    <input type="hidden" name="inquiryId">
+    <p class="form-error" id="case-form-error" role="alert"></p>
+    <button class="btn btn-primary btn-block" id="case-form-submit" type="submit"></button>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="case-sheet" aria-labelledby="case-name">
+  <div class="sheet-body">
+    <div class="sheet-head">
+      <div class="case-head"><span class="lamp" id="case-lamp"></span><div><h2 id="case-name"></h2><p class="muted" id="case-sub"></p></div></div>
+      <button class="icon-btn" type="button" data-close><svg class="i"><use href="#i-x"/></svg><span class="sr" data-t="close"></span></button>
+    </div>
+    <div class="case-state" id="case-state"></div>
+    <div class="contact-row">
+      <a class="pill-btn" id="case-call"><svg class="i"><use href="#i-phone"/></svg><span data-t="call"></span></a>
+      <a class="pill-btn" id="case-whatsapp" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+      <button class="pill-btn" id="case-edit" type="button"><svg class="i"><use href="#i-edit"/></svg><span data-t="edit"></span></button>
+    </div>
+    <button class="btn btn-pay btn-block" id="case-pay" type="button"><svg class="i"><use href="#i-send"/></svg><span data-t="requestPayment"></span></button>
+    <p class="case-notes" id="case-notes"></p>
+    <h3 class="section-title" data-t="paymentHistory"></h3>
+    <div class="list" id="case-payments"></div>
+    <div class="case-footer">
+      <button class="btn btn-quiet" id="case-close-toggle" type="button"></button>
+      <button class="btn btn-danger" id="case-delete" type="button" data-t="deleteCase"></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="pay-sheet" aria-labelledby="pay-title">
+  <form id="pay-form" class="sheet-body" novalidate>
+    <div class="sheet-head"><div><h2 id="pay-title" data-t="requestPayment"></h2><p class="muted" id="pay-to"></p></div><button class="icon-btn" type="button" data-close><svg class="i"><use href="#i-x"/></svg><span class="sr" data-t="close"></span></button></div>
+    <label class="amount"><span class="sr" data-t="amount"></span><span class="amount-cur">₪</span><input id="pay-amount" name="amountIls" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="0" maxlength="7" required></label>
+    <div class="amount-chips" id="amount-chips"></div>
+    <label class="field"><span data-t="payNotes"></span><textarea name="notes" rows="2" maxlength="500"></textarea></label>
+    <p class="send-via" id="pay-via"></p>
+    <p class="form-error" id="pay-error" role="alert"></p>
+    <button class="btn btn-pay btn-block" id="pay-submit" type="submit"><svg class="i"><use href="#i-send"/></svg><span data-t="sendPayment"></span></button>
+  </form>
+</dialog>
+
+<dialog class="sheet" id="sent-sheet" aria-labelledby="sent-title">
+  <div class="sheet-body sent">
+    <div class="sent-mark"><svg class="i"><use href="#i-check"/></svg></div>
+    <h2 id="sent-title"></h2>
+    <p class="muted" id="sent-detail"></p>
+    <div class="share-grid">
+      <a class="btn btn-quiet" id="share-whatsapp" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><span data-t="shareWhatsapp"></span></a>
+      <a class="btn btn-quiet" id="share-sms"><svg class="i"><use href="#i-sms"/></svg><span data-t="shareSms"></span></a>
+      <button class="btn btn-quiet" id="share-copy" type="button"><svg class="i"><use href="#i-copy"/></svg><span data-t="copyLink"></span></button>
+    </div>
+    <button class="btn btn-primary btn-block" type="button" data-close data-t="done"></button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="request-sheet" aria-labelledby="request-name">
+  <div class="sheet-body">
+    <div class="sheet-head"><div><h2 id="request-name"></h2><p class="muted" id="request-when"></p></div><button class="icon-btn" type="button" data-close><svg class="i"><use href="#i-x"/></svg><span class="sr" data-t="close"></span></button></div>
+    <dl class="facts" id="request-facts"></dl>
+    <p class="request-message" id="request-message"></p>
+    <div class="contact-row">
+      <a class="pill-btn" id="request-call"><svg class="i"><use href="#i-phone"/></svg><span data-t="call"></span></a>
+      <a class="pill-btn" id="request-whatsapp" target="_blank" rel="noopener"><svg class="i"><use href="#i-chat"/></svg><span>WhatsApp</span></a>
+    </div>
+    <button class="btn btn-primary btn-block" id="request-to-case" type="button"></button>
+    <fieldset class="field segmented"><legend data-t="status"></legend>
+      <label><input type="radio" name="rstatus" value="new"><span data-t="rNew"></span></label>
+      <label><input type="radio" name="rstatus" value="contacted"><span data-t="rContacted"></span></label>
+      <label><input type="radio" name="rstatus" value="closed"><span data-t="rClosed"></span></label>
+    </fieldset>
+    <label class="field"><span data-t="followUp"></span><input id="request-follow" type="date"></label>
+    <label class="field"><span data-t="privateNote"></span><textarea id="request-note" rows="3" maxlength="1000"></textarea></label>
+    <p class="form-error" id="request-error" role="alert"></p>
+    <div class="case-footer">
+      <button class="btn btn-primary" id="request-save" type="button" data-t="save"></button>
+      <button class="btn btn-danger" id="request-delete" type="button" data-t="delete"></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="alerts-sheet" aria-labelledby="alerts-title">
+  <div class="sheet-body">
+    <div class="sheet-head"><h2 id="alerts-title" data-t="notifications"></h2><button class="icon-btn" type="button" data-close><svg class="i"><use href="#i-x"/></svg><span class="sr" data-t="close"></span></button></div>
+    <div class="list" id="alerts-list"></div>
+  </div>
+</dialog>
+
+<dialog class="sheet sheet-small" id="confirm-sheet" aria-labelledby="confirm-title">
+  <form method="dialog" class="sheet-body">
+    <h2 id="confirm-title"></h2>
+    <p class="muted" id="confirm-text"></p>
+    <div class="confirm-options" id="confirm-options"></div>
+    <div class="case-footer">
+      <button class="btn btn-quiet" value="cancel" data-t="cancel"></button>
+      <button class="btn btn-primary" id="confirm-ok" value="ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -8,11 +8,25 @@
 | Appointment requests vs instant confirmation | Changes scheduling and staff workflows. | Open |
 | Staff roles and who may see or edit clinical records | Defines authorization and audit rules. | Open |
 | Existing practice-management system and required integrations | Avoids duplicate records and conflicting schedules. | Open |
-| Online payments and invoicing requirements | Determines provider and accounting workflow. | Open |
+| Online payment flow | Determines provider and accounting workflow. | Confirmed by user: admin-issued one-time charge link; card, Apple Pay, Google Pay; customer receipt; veterinarian WhatsApp notice. Grow integration choice is recorded below. Tax receipt format, VAT status, and retention policy remain open with the clinic. |
 | Hosting, database, email/SMS, and file storage providers | Determines infrastructure and environment variables. | Open |
 | Applicable privacy, retention, and consent requirements | Determines handling of personal and clinical data. | Open |
 
+## Payment requests recorded 2026-11-07
+
+- **Confirmed by user:** Admin enters an owner name, today's date by default, charge description, and amount; the owner receives a shareable link that shows those details and accepts card, Apple Pay, and Google Pay; after provider confirmation the owner can download a receipt and the veterinarian receives a WhatsApp receipt.
+- **Implementation choice:** Use Grow hosted one-time payment links because Grow documents Israeli merchant payment links with card, Apple Pay, Google Pay, and server callbacks. The VetStation backend creates links and treats only a verified Grow server callback as paid. Never collect or store card details in VetStation.
+- **Release blocked on clinic setup:** Grow merchant onboarding, production identifiers/API key and API URLs, VAT status, webhook enablement and production approval, Apple Pay domain verification, WhatsApp Business credentials plus an approved receipt template, clinic-approved payment terms with legal business identity/address, cancellation/refund and age policies, and the accounting/privacy retention policy. The payment page requires customer acceptance of the terms. Grow also requires an Israeli mobile number and a two-part customer name, so the form collects the owner mobile number and validates first and last name.
+- **Receipt distinction:** The app provides a downloadable/printable payment confirmation and displays Grow's official receipt link when the invoice callback is enabled. The app confirmation is not a tax invoice or official fiscal receipt.
+
 Suggested technical direction after scope is confirmed: TypeScript, a server-rendered React framework, PostgreSQL, a migration-based ORM, and provider-backed authentication. Record the selected versions and providers here before adding application code.
+
+## Mobile admin, cases and payment flow recorded 2026-12-12
+
+- **Confirmed by user:** The admin uses `/admin` on his phone as an installed app, stays signed in without re-entering the password, and sees a list of active cases. **+** adds a case to the database. Tapping a case shows **Request payment** (amount + notes); sending automatically delivers a Grow payment link to the customer by SMS/WhatsApp. Paid cases glow green, unpaid cases red. When a customer pays, Dr. Hakam gets an in-app notification plus a WhatsApp or SMS message, and the case turns green. The user asked for the admin to be rebuilt from scratch with more features.
+- **Implementation:** Cookie sessions (HttpOnly, SameSite=Lax, Secure on HTTPS, 180-day rolling expiry, invalidated when the admin password changes, "sign out everywhere"). State-changing admin calls require an `X-VetStation-Admin` header (CSRF guard); logins are limited to 10 per IP per 15 minutes. Grow `createPaymentLink` with `sendingMode=1` lets Grow text the link itself. WhatsApp Cloud API templates and Twilio SMS are optional channels. Web push uses VAPID keys generated once and stored in `app_settings`. A case is green when it has at least one paid request and none open; it is red otherwise. Cancelled requests that are later paid are still recorded.
+- **Changed:** Payment terms acceptance is now optional (`PAYMENT_TERMS_URL`), so creating links is no longer blocked on it. The earlier case-less payment form was replaced by case-based requests.
+- **Still open with the clinic:** Grow API identifiers and production approval, VAT type, WhatsApp Business setup and templates, payment/accounting record retention, approved payment terms.
 
 ## Homepage decisions recorded 2026-11-06
 
